@@ -1,4 +1,4 @@
-#  Recorderfy - Sistema de Análisis Cognitivo para Detección Temprana de Alzheimer
+# Recorderfy - Sistema de Análisis Cognitivo para Detección Temprana de Alzheimer
 
 <div align="center">
 
@@ -22,7 +22,7 @@
 
 ---
 
-## 📋 Tabla de Contenidos
+## Tabla de Contenidos
 
 - [Descripción General](#-descripción-general)
 - [Características Principales](#-características-principales)
@@ -40,18 +40,18 @@
 
 ---
 
-##  Descripción General
+## Descripción General
 
 **Recorderfy** es una plataforma de análisis cognitivo diseñada para la detección temprana de deterioro cognitivo y Alzheimer mediante la evaluación de descripciones que los pacientes hacen de imágenes. El sistema utiliza inteligencia artificial (Google Gemini) para analizar patrones de lenguaje, coherencia semántica, identificación de objetos y capacidad descriptiva.
 
-###  Propósito
+### Propósito
 
 Proporcionar una herramienta tecnológica para:
 - **Médicos**: Evaluación objetiva y seguimiento longitudinal de pacientes
 - **Cuidadores**: Monitoreo continuo del estado cognitivo
 - **Pacientes**: Detección temprana no invasiva de deterioro cognitivo
 
-###  Ventajas Competitivas
+### Ventajas Competitivas
 
 -  **Análisis con IA avanzada** - Google Gemini 2.5 Flash
 -  **Arquitectura de microservicios** - Escalable y mantenible
@@ -62,9 +62,9 @@ Proporcionar una herramienta tecnológica para:
 
 ---
 
-##  Características Principales
+## Características Principales
 
-###  Análisis Cognitivo Avanzado
+### Análisis Cognitivo Avanzado
 
 - **Evaluación semántica** - Análisis de precisión en descripciones
 - **Identificación de objetos** - Detección de objetos correctos vs falsos
@@ -73,7 +73,7 @@ Proporcionar una herramienta tecnológica para:
 - **Score global** - Puntuación integral 0-100
 - **Detección de deterioro** - Niveles: estable, leve, moderado, severo
 
-###  Gestión de Evaluaciones
+### Gestión de Evaluaciones
 
 - **Línea base automática** - Primera evaluación como referencia
 - **Evaluaciones individuales** - Análisis por imagen
@@ -81,14 +81,14 @@ Proporcionar una herramienta tecnológica para:
 - **Historial de paciente** - Seguimiento longitudinal completo
 - **Comparación temporal** - Análisis de evolución
 
-###  Gestión de Usuarios
+### Gestión de Usuarios
 
 - **Médicos** - Gestión de pacientes, visualización de resultados
 - **Cuidadores** - Administración de evaluaciones
 - **Pacientes** - Perfil médico y seguimiento
 - **Autenticación** - Login seguro por rol
 
-###  Gestión de Imágenes
+### Gestión de Imágenes
 
 - **Banco de fotos** - Repository de imágenes para evaluación
 - **Metadata** - Descripción real de cada imagen
@@ -96,7 +96,7 @@ Proporcionar una herramienta tecnológica para:
 
 ---
 
-##  Arquitectura del Sistema
+## Arquitectura del Sistema
 
 ### Patrón de Arquitectura: **Microservicios + API Gateway + Event-Driven**
 
@@ -146,7 +146,7 @@ Proporcionar una herramienta tecnológica para:
   └───────────────┘    └──────────────┘      └────────────────┘
 ```
 
-###  Flujo de Comunicación
+### Flujo de Comunicación
 
 #### 1. **Comunicación Síncrona (RPC sobre RabbitMQ)**
 - Cliente → API Gateway (HTTP REST)
@@ -159,7 +159,7 @@ Proporcionar una herramienta tecnológica para:
 - Pattern: Request-Reply con correlationId
 - Timeout configurable (30 segundos por defecto)
 
-###  Ventajas de la Arquitectura
+### Ventajas de la Arquitectura
 
 | Característica | Beneficio |
 |---------------|-----------|
@@ -172,7 +172,7 @@ Proporcionar una herramienta tecnológica para:
 
 ---
 
-##  Stack Tecnológico
+## Stack Tecnológico
 
 ### Backend
 
@@ -281,9 +281,9 @@ Networks: Bridge automático
 
 ---
 
-##  Microservicios
+## Microservicios
 
-### 1.  API Gateway Service
+### 1. API Gateway Service
 
 **Responsabilidad:** Punto de entrada único, enrutamiento y orquestación
 
@@ -309,7 +309,7 @@ Networks: Bridge automático
 
 ---
 
-### 2.  User Service
+### 2. User Service
 
 **Responsabilidad:** Gestión de usuarios, autenticación y perfiles
 
@@ -344,7 +344,7 @@ Recorderfy.User.Service.API/
 
 ---
 
-### 3.  Picture Service
+### 3. Picture Service
 
 **Responsabilidad:** Gestión de imágenes y metadata
 
@@ -372,7 +372,7 @@ Recorderfy.Picture.Service.Api/
 
 ---
 
-### 4.  Analysis Service
+### 4. Analysis Service
 
 **Responsabilidad:** Análisis cognitivo con IA, evaluaciones y línea base
 
@@ -410,7 +410,7 @@ Recorderfy.Analysis.Service.API/
 
 ---
 
-### 5.  Frontend Service (Next.js)
+### 5. Frontend Service (Next.js)
 
 **Responsabilidad:** Interfaz de usuario, dashboards, formularios
 
@@ -454,7 +454,87 @@ recorderfy-client-service-web/
 
 ---
 
-##  Instalación y Despliegue
+## Instalación y Despliegue
+
+### Guía Rápida: Ejecutar la Aplicación en Local (Docker Compose)
+
+Es imprescindible clonar TODOS los microservicios (cada uno sirve como contexto de build) dentro de UNA MISMA carpeta raíz para que el `docker-compose.yml` pueda resolver correctamente los paths. Si falta uno, el build fallará.
+
+1. Prerrequisitos instalados y en PATH:
+   - Docker Desktop (iniciado)
+   - Git
+   - .NET SDK 8 (solo si quieres desarrollo fuera de contenedores)
+   - Node.js 18+ (solo si quieres correr el frontend fuera de contenedores)
+
+2. Crear carpeta raíz de trabajo (nombre sugerido `Recorderfy`):
+   ```powershell
+   mkdir Recorderfy
+   cd Recorderfy
+   ```
+
+3. Clonar TODOS los repositorios requeridos en esta carpeta (estructura plana):
+   ```powershell
+   git clone https://github.com/AlexCode04/Recorderfy.Completa.App.git            # (Si aquí está tu docker-compose principal, úsalo)
+   git clone https://github.com/AlexCode04/Recorderfy.Gateway.Service.Api.git    # API Gateway
+   git clone https://github.com/AlexCode04/Recorderfy.UI.Service.Web.git         # Frontend Next.js
+   git clone https://github.com/AlexCode04/Recorderfy.Picture.Service.Api.git    # Servicio de Imágenes
+   git clone https://github.com/FernandoJ07/Recorderfy.Analysis.Service.API.git  # Servicio de Análisis
+   git clone https://github.com/FernandoJ07/Recorderfy.User.Service.API.git      # Servicio de Usuarios
+   ```
+
+   Estructura esperada (ejemplo):
+   ```text
+   Recorderfy/
+   ├─ docker-compose.yml               # Ubicado aquí (o dentro de Recorderfy.Completa.App)
+   ├─ Recorderfy.Gateway.Service.Api/
+   ├─ Recorderfy.UI.Service.Web/       # También puede llamarse recorderfy-client-service-web
+   ├─ Recorderfy.Picture.Service.Api/
+   ├─ Recorderfy.Analysis.Service.API/
+   ├─ Recorderfy.User.Service.API/
+   └─ Recorderfy.Completa.App/         # Opcional según tu organización
+   ```
+
+   Si tu `docker-compose.yml` está en `Recorderfy.Completa.App`, colócate dentro de esa carpeta antes de ejecutar los comandos de Docker.
+
+4. Configurar variables mínimas antes del build:
+   - Frontend (`Recorderfy.UI.Service.Web` o `recorderfy-client-service-web`): crear `.env.local` y definir `NEXT_PUBLIC_API_GATEWAY_URL=http://localhost:8080`.
+   - Analysis Service: editar `Recorderfy.Analysis.Service.API/Recorderfy.Analysis.Service.API/appsettings.json` y colocar tu `Gemini:ApiKey` válida.
+
+5. Construir imágenes y levantar todo (ejecutar donde esté el `docker-compose.yml`):
+   ```powershell
+   docker compose build
+   docker compose up -d
+   ```
+
+6. Verificar salud de contenedores:
+   ```powershell
+   docker compose ps
+   docker compose logs -f gateway
+   ```
+
+7. Acceder a los servicios:
+   - Frontend: http://localhost:3000
+   - API Gateway + Swagger: http://localhost:8080 /swagger
+   - Picture Service: http://localhost:8081
+   - User Service: http://localhost:8082
+   - Analysis Service: http://localhost:8083
+   - RabbitMQ Management: http://localhost:15672 (guest / guest)
+
+8. Apagar y limpiar:
+   ```powershell
+   docker compose down            # Detiene y elimina contenedores
+   docker compose down -v         # También elimina volúmenes (reinicio limpio)
+   ```
+
+9. Desarrollo fuera de Docker (opcional): levanta RabbitMQ y las bases, luego cada servicio con `dotnet run` y el frontend con `npm run dev`.
+
+10. Problemas comunes:
+    - Paths incorrectos: Verifica que los nombres de carpetas coincidan exactamente con los context establecidos en el `docker-compose.yml`.
+    - Puertos ocupados: `netstat -ano | findstr :8080`.
+    - Cambios no reflejados: `docker compose build --no-cache`.
+    - Clave Gemini inválida: revisa conectividad y formato.
+
+Con todos los repos presentes y la estructura correcta, el ecosistema se levanta completo.
 
 ### Prerrequisitos
 
@@ -608,9 +688,9 @@ npm run dev
 
 ---
 
-##  Documentación de Endpoints
+## Documentación de Endpoints
 
-###  Autenticación
+### Autenticación
 
 #### **POST** `/api/gateway/auth/login`
 Inicia sesión con credenciales.
@@ -647,7 +727,7 @@ Busca usuario por documento y rol.
 
 ---
 
-###  Médicos
+### Médicos
 
 #### **POST** `/api/gateway/medicos`
 Crea un nuevo médico.
@@ -682,7 +762,7 @@ Elimina un médico.
 
 ---
 
-###  Cuidadores
+### Cuidadores
 
 #### **POST** `/api/gateway/cuidadores`
 Crea un nuevo cuidador.
@@ -717,7 +797,7 @@ Elimina un cuidador.
 
 ---
 
-###  Pacientes
+### Pacientes
 
 #### **POST** `/api/gateway/pacientes`
 Crea un nuevo paciente.
@@ -761,7 +841,7 @@ Elimina un paciente.
 
 ---
 
-###  Fotos
+### Fotos
 
 #### **POST** `/api/gateway/fotos/create`
 Crea una nueva foto.
@@ -804,7 +884,7 @@ Elimina una foto.
 
 ---
 
-###  Análisis Cognitivo
+### Análisis Cognitivo
 
 #### **POST** `/api/gateway/analisis/analizar`
 Realiza un análisis cognitivo (endpoint principal).
@@ -990,7 +1070,7 @@ Health check del servicio de análisis.
 
 ---
 
-##  Modelos de Datos
+## Modelos de Datos
 
 ### Base de Datos: User Service
 
@@ -1159,7 +1239,7 @@ CREATE TABLE log_sistema (
 
 ---
 
-##  Flujo de Trabajo
+## Flujo de Trabajo
 
 ### Flujo 1: Registro y Login de Usuario
 
@@ -1302,7 +1382,7 @@ sequenceDiagram
 
 ---
 
-##  Seguridad
+## Seguridad
 
 ### Autenticación
 - **Password Hashing**: BCrypt para almacenamiento seguro
@@ -1326,7 +1406,7 @@ sequenceDiagram
 
 ---
 
-##  Monitoreo y Logs
+## Monitoreo y Logs
 
 ### Logging en Analysis Service
 
@@ -1392,7 +1472,7 @@ docker-compose logs --tail=100 gateway
 
 ---
 
-##  Testing
+## Testing
 
 ### Tests Unitarios
 
@@ -1449,7 +1529,7 @@ curl -X POST http://localhost:8080/api/gateway/analisis/analizar \
 
 ---
 
-##  Troubleshooting
+## Troubleshooting
 
 ### Problema: Contenedores no inician
 
@@ -1512,7 +1592,7 @@ NEXT_PUBLIC_API_GATEWAY_URL=http://localhost:8080
 
 ---
 
-##  Recursos Adicionales
+## Recursos Adicionales
 
 ### Documentación Específica
 
@@ -1532,7 +1612,7 @@ NEXT_PUBLIC_API_GATEWAY_URL=http://localhost:8080
 
 ---
 
-##  Contribución
+## Contribución
 
 ### Guía para Contribuir
 
@@ -1563,13 +1643,13 @@ chore: Mantenimiento
 
 ---
 
-##  Licencia
+## Licencia
 
 Este proyecto es de código abierto y está disponible bajo la licencia MIT.
 
 ---
 
-##  Equipo de Desarrollo
+## Equipo de Desarrollo
 
 **Recorderfy Team**
 - Arquitectura y Backend: [Equipo Backend]
@@ -1579,7 +1659,7 @@ Este proyecto es de código abierto y está disponible bajo la licencia MIT.
 
 ---
 
-##  Soporte
+## Soporte
 
 Para problemas, preguntas o sugerencias:
 
@@ -1589,7 +1669,7 @@ Para problemas, preguntas o sugerencias:
 
 ---
 
-##  Casos de Uso
+## Casos de Uso
 
 ### Caso de Uso 1: Médico Crea Paciente y Realiza Primera Evaluación
 
@@ -1617,7 +1697,7 @@ Para problemas, preguntas o sugerencias:
 
 ---
 
-##  Roadmap
+## Roadmap
 
 ### Versión 1.1 (Q1 2025)
 - [ ] Notificaciones en tiempo real (SignalR)
@@ -1641,10 +1721,10 @@ Para problemas, preguntas o sugerencias:
 
 <div align="center">
 
-**Hecho con  por el equipo de Recorderfy**
+**Hecho por el equipo de Recorderfy**
 
- **Star este proyecto si te ha sido útil** 
+**Dale una estrella a este proyecto si te ha sido útil**
 
-[⬆ Volver arriba](#-recorderfy---sistema-de-análisis-cognitivo-para-detección-temprana-de-alzheimer)
+[Volver arriba](#recorderfy---sistema-de-análisis-cognitivo-para-detección-temprana-de-alzheimer)
 
 </div>
