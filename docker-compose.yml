@@ -1,0 +1,167 @@
+version: "3.9"
+services:
+
+# Servicio RabbitMQ con gestión habilitada
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: rabbitmq-gateway
+    hostname: rabbitmq-gateway
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmqctl", "status"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    
+# Base de datos (opcional, dependiendo de los servicios)
+  postgres-picture:
+    image: postgres:16-alpine
+    container_name: postgres-picture
+    hostname: postgres-picture
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+      POSTGRES_DB: picturedb
+    volumes:
+      - postgres_picture_data:/var/lib/postgresql/data
+      - ./Recorderfy.Picture.Service.Api/database/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres-users:
+    image: postgres:16-alpine
+    container_name: postgres-users
+    hostname: postgres-users
+    ports:
+      - "5433:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+      POSTGRES_DB: usersdb
+    volumes:
+      - postgres_users_data:/var/lib/postgresql/data
+      - ./Recorderfy.User.Service.Api/database/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres-analysis:
+    image: postgres:16-alpine
+    container_name: postgres-analysis
+    hostname: postgres-analysis
+    ports:
+      - "5434:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+      POSTGRES_DB: analisiscognitivodb
+    volumes:
+      - postgres_analysis_data:/var/lib/postgresql/data
+      - ./Recorderfy.Analysis.Service.API/database/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+
+# Servicios
+
+  gateway:
+    build:
+      context: ./Recorderfy.Gateway.Service.Api
+      dockerfile: Dockerfile
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_URLS: "http://+:8080"
+      RabbitMQ__Host: rabbitmq  #  Esto sigue igual (nombre del servicio)
+      RabbitMQ__Username: guest
+      RabbitMQ__Password: guest
+    ports:
+      - "8080:8080"
+
+  pictureapi:  #  Nuevo servicio
+    build:
+      context: ./Recorderfy.Picture.Service.Api
+      dockerfile: Recorderfy.Picture.Service.Api/Dockerfile
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_URLS: "http://+:8081"
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Username: guest
+      RabbitMQ__Password: guest
+    ports:
+      - "8081:8081"
+      
+
+  userapi:  #  Nuevo servicio
+    build:
+      context: ./Recorderfy.User.Service.Api
+      dockerfile: Recorderfy.User.Service.Api/Dockerfile
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_URLS: "http://+:8082"
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Username: guest
+      RabbitMQ__Password: guest
+    ports:
+      - "8082:8082"
+
+  analysisapi:  #Nuevo servicio de análisis
+    build:
+      context: ./Recorderfy.Analysis.Service.API
+      dockerfile: Recorderfy.Analysis.Service.API/Dockerfile
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgres-analysis:
+        condition: service_healthy
+    environment:
+      ASPNETCORE_URLS: "http://+:8083"
+      RabbitMQ__Host: rabbitmq
+      RabbitMQ__Username: guest
+      RabbitMQ__Password: guest
+    ports:
+      - "8083:8083"
+
+  frontend:  # Frontend Next.js
+    build:
+      context: ./recorderfy-client-service-web
+      dockerfile: Dockerfile
+    depends_on:
+      - gateway
+    environment:
+      NODE_ENV: production
+      # URL del API Gateway - El frontend solo se comunica con el gateway
+      NEXT_PUBLIC_API_GATEWAY_URL: http://gateway:8080
+    ports:
+      - "3000:3000"
+    volumes:
+      - frontend_uploads:/app/public/uploads
+
+volumes:
+  rabbitmq_data:
+  postgres_picture_data:
+  postgres_users_data:
+  postgres_analysis_data:
+  frontend_uploads:
