@@ -474,7 +474,7 @@ Es imprescindible clonar TODOS los microservicios (cada uno sirve como contexto 
 
 3. Clonar TODOS los repositorios requeridos en esta carpeta (estructura plana):
    ```powershell
-   git clone https://github.com/AlexCode04/Recorderfy.Completa.App.git            # (Si aquí está tu docker-compose principal, úsalo)
+   git clone https://github.com/AlexCode04/Recorderfy.Completa.App.git            #Docker Compose - mover a carpeta raiz 
    git clone https://github.com/AlexCode04/Recorderfy.Gateway.Service.Api.git    # API Gateway
    git clone https://github.com/AlexCode04/Recorderfy.UI.Service.Web.git         # Frontend Next.js
    git clone https://github.com/AlexCode04/Recorderfy.Picture.Service.Api.git    # Servicio de Imágenes
